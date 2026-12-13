@@ -5,9 +5,10 @@ The 1901 Sanborn Fire Insurance Map of Portland, Oregon, Volume 1, georeferenced
 
 **Map:** <https://anthonyblackham.com/portland-sanborn-1901/>
 
-All 119 scanned sheets are placed (sheet 67 was never scanned by the Library of Congress). Nothing is hosted here except
-the georeferencing itself: the map and every viewer that reads these files fetch the scans directly from the
+All 119 scanned sheets are placed (sheet 67 was never scanned by the Library of Congress). No scans are hosted here:
+the map and every viewer that reads these files fetch them directly from the
 [Library of Congress](https://www.loc.gov/collections/sanborn-maps/) IIIF image service and warp them in the browser.
+The repo also carries the building footprints drawn from the sheets ([below](#buildings)).
 
 ## Using the annotations
 
@@ -64,6 +65,24 @@ riverfront sheets where control is sparse (notes per sheet in `data/accuracy.csv
 
 **Known weak spots:** sheet 31's tannery inset (two close points; scale about 8% high) and the river end of sheet 44
 (all points on its west edge) could use one more point each.
+
+## Buildings
+
+[`data/buildings_1901.gpkg`](data/buildings_1901.gpkg) (layer `buildings_1901`, EPSG:2913, Oregon North ft) holds 27,171
+building parts, one per section drawn between wall lines, extracted from the georeferenced sheets with
+[sanborn-buildings](https://github.com/anthonyblackham/sanborn-buildings). It is the building layer of the 1905 airship
+flythrough over Portland.
+
+| Field | Meaning |
+|---|---|
+| `source` | `draft` (25,607, machine-drawn and **not reviewed**), `clean` (1,407, cleaned by hand in QGIS), `edited` (40, hand fixes), `fill` (117, from the 1908-09 edition where 1901 has no sheet) |
+| `edition`, `sheet` | the Sanborn edition (`1901` or `1908-09`) and sheet number the part was drawn from |
+| `stories` | storeys as marked on the sheet |
+| `construction` | the sheet's colour key: `frame`, `brick`, `stone`, or `green` (a "special", a building the insurer rated on its own) |
+| `top_ft`, `height_basis` | height above ground in feet; stories times a storey height, or a hand-read tower height |
+
+Treat the drafts as a starting point: shapes, storeys and construction are mostly right, but expect merged or split
+parts, missed sheds and misread numerals.
 
 ## Sources and credits
 
